@@ -1,0 +1,244 @@
+========================================================================
+              PORTFOLIO UPDATE GUIDE (HOW TO UPDATE)
+                      Urooj Fatima Portfolio
+========================================================================
+
+Assalam-o-Alaikum!
+Aapka poora portfolio data cleanly alag-alag files mein organize hai
+(folder: src/data/content/). Naya project, skill, certificate, experience
+ya CV add/update karne ke liye aapko UI components ko chherne ki zaroorat
+nahi hai.
+
+IMPORTANT: Filter tabs (Projects, Skills, Certificates) aur total skills
+ki count AUTOMATICALLY update ho jati hain!
+
+------------------------------------------------------------------------
+QUICK REFERENCE TABLE (Kahan Kya Edit / Upload Karna Hai)
+------------------------------------------------------------------------
+
+1. CV / Resume:
+   - Data file:     src/data/content/profile.ts  (CV_CONFIG section)
+   - PDF folder:    public/cv/Urooj_Fatima_CV.pdf
+   - Preview imgs:  public/cv/cv_page_1.png, public/cv/cv_page_2.png
+
+2. Projects ("Featured Works"):
+   - Data file:     src/data/content/projects.ts
+   - Images folder: public/projects/
+
+3. Skills / Tools ("Tools & Technologies"):
+   - Data file:     src/data/content/skills.ts
+   - Custom logo:   src/components/TechIcon.tsx  (optional)
+
+4. Certificates ("My Certifications"):
+   - Data file:     src/data/content/certificates.ts
+   - Images/PDF:    public/certificates/
+
+5. Experience & Education ("Career Journey"):
+   - Data file:     src/data/content/experience.ts
+
+6. Name, Bio, Email, GitHub, LinkedIn, Stats & Portrait:
+   - Data file:     src/data/content/profile.ts
+   - Portrait img:  public/urooj_cutout_clean.png
+
+
+========================================================================
+1. NAYI CV / RESUME KAISE UPLOAD / UPDATE KAREIN
+========================================================================
+
+Step 1: Apni nayi CV PDF file ko is folder mein paste/replace karein:
+        public/cv/Urooj_Fatima_CV.pdf
+        (Behtar hai exact same naam "Urooj_Fatima_CV.pdf" rakhein.)
+        - Agar aap file ka naam change karna chahti hain, to
+          src/data/content/profile.ts mein CV_CONFIG ke andar:
+            pdfPath: '/cv/Your_New_Name.pdf',
+            downloadFileName: 'Your_New_Name.pdf',
+          update kar dein.
+        - "Download CV" buttons automatically nayi PDF file download
+          karenge.
+
+Step 2: In-page "Preview CV" popup update karne ke 2 tareeqay hain:
+
+   Option A (Image previews - fast & crisp):
+   - Apni nayi CV ke pages ki PNG screenshots bana kar replace karein:
+       public/cv/cv_page_1.png
+       public/cv/cv_page_2.png
+   - Agar CV 3 pages ki ho, to cv_page_3.png folder mein rakhein aur
+     src/data/content/profile.ts mein CV_CONFIG.previewImages mein
+     '/cv/cv_page_3.png' add kar dein:
+       previewImages: ['/cv/cv_page_1.png', '/cv/cv_page_2.png', '/cv/cv_page_3.png'],
+
+   Option B (Direct PDF preview - easiest):
+   - src/data/content/profile.ts kholein aur CV_CONFIG mein likh dein:
+       previewImages: [],
+   - Phir popup mein seedha aapki nayi PDF open hogi (screenshots ki
+     zaroorat nahi).
+
+Note: src/data/cvPdfBase64.ts sirf restricted preview sandboxes ke liye
+backup hai. Live/deployed site par public/cv/Urooj_Fatima_CV.pdf hi
+priority par download hoti hai.
+
+
+========================================================================
+2. NAYA PROJECT KAISE ADD KAREIN
+========================================================================
+
+Step 1: Project ka screenshot/image is folder mein rakhein:
+        public/projects/my-new-project.png
+
+Step 2: Ye file kholein:
+        src/data/content/projects.ts
+
+Step 3: `PROJECTS` array ke andar (sabse upar agar pehle dikhana ho)
+        ye template paste karke apni details likhein:
+
+  {
+    id: 'my-new-project',
+    title: 'My New Project Title',
+    category: 'Web Development / Category',
+    type: 'Web', // Options: 'Web' | 'Mobile' | 'AI / ML' (ya koi bhi naya)
+    status: 'Live Website', // optional
+    description: 'Short 1-2 line summary shown on the card.',
+    fullDescription: 'Detailed description shown inside the Details popup.',
+    technologies: ['React', 'Tailwind CSS', 'Node.js'],
+    liveUrl: 'https://your-live-site.netlify.app/', // optional
+    githubUrl: 'https://github.com/CodeWith-Urooj/repo', // optional
+    image: '/projects/my-new-project.png', // optional
+    highlights: [
+      'Key feature or achievement 1',
+      'Key feature or achievement 2',
+    ],
+  },
+
+Tips:
+- Agar `type: 'Web'` ho aur `liveUrl` + `image` dono diye hon, to card
+  automatically clickable browser preview frame mein show hoga.
+- Project hatana ho to uska `{ ... },` block delete kar dein.
+- Filter tabs (All, Web, Mobile, AI / ML) automatically update ho jayenge.
+
+
+========================================================================
+3. NAYI SKILL / TOOL KAISE ADD KAREIN
+========================================================================
+
+Step 1: Ye file kholein:
+        src/data/content/skills.ts
+
+Step 2: `TECH_STACK` array mein ek nayi line add karein:
+
+  { name: 'Docker', category: 'Domain & Hosting', iconType: 'docker' },
+
+Available categories (ya koi bhi nayi category likhein, tab auto banega):
+  - 'AI & LLMs'
+  - 'Development'
+  - 'Domain & Hosting'
+  - 'Databases'
+  - 'Tools'
+
+Built-in iconType logos (pehle se ready hain):
+  llm, rag, transformers, python, tensorflow, numpy, pandas, scikit,
+  flutter, dart, javascript, nodejs, html5, css3, aws,
+  firebase, mysql, sqlite, git, github, wordpress
+
+Step 3 (Optional - agar brand ka official SVG logo chahiye):
+        src/components/TechIcon.tsx kholein aur usmein naya
+        `case 'docker':` block add kar dein.
+
+Note: Category filter tabs aur total skills count automatically update
+ho jayenge.
+
+
+========================================================================
+4. NAYA CERTIFICATE KAISE ADD KAREIN
+========================================================================
+
+Step 1: Certificate ki image (JPG ya PNG) is folder mein rakhein:
+        public/certificates/cert_my_course.jpg
+
+Step 2 (Optional): Original PDF bhi isi folder mein rakh sakti hain:
+        public/certificates/cert_my_course.pdf
+
+Step 3: Ye file kholein:
+        src/data/content/certificates.ts
+
+Step 4: `CERTIFICATES` array ke andar ye template paste karein
+        (aur next unique `id` number dein, e.g. 11, 12, ...):
+
+  {
+    id: 11,
+    title: 'Certificate Title',
+    issuer: 'Issuing Organization',
+    year: 'Month Year',
+    category: 'Artificial Intelligence', // ya koi bhi existing/new category
+    image: '/certificates/cert_my_course.jpg',
+    isPlaceholder: false,
+    verifyUrl: 'https://verify-link.com/...', // optional
+    credentialId: 'ABC-12345', // optional
+    originalPdf: '/certificates/cert_my_course.pdf', // optional
+  },
+
+Tip: Certificates uncropped full visibility mein show hote hain aur
+category tabs automatically update ho jayenge.
+
+
+========================================================================
+5. NAYI EXPERIENCE / INTERNSHIP YA EDUCATION KAISE ADD KAREIN
+========================================================================
+
+File kholein:
+  src/data/content/experience.ts
+
+A) Nayi Internship / Job ke liye `EXPERIENCES` array mein paste karein:
+
+  {
+    title: 'Role Title',
+    organization: 'Company Name',
+    location: 'Remote / City', // optional
+    period: 'Month Year – Month Year',
+    roleType: 'Internship', // or 'Full-time', 'Freelance', etc.
+    points: [
+      'What you built or achieved 1.',
+      'What you built or achieved 2.',
+    ],
+  },
+
+B) Nayi Degree / Education ke liye `EDUCATION` array mein paste karein:
+
+  {
+    degree: 'Degree Name',
+    institution: 'University / College Name',
+    gradeOrCgpa: 'CGPA 3.80 / 4.00',
+    period: '2023 – 2027',
+    details: 'Optional short summary of focus areas.',
+  },
+
+
+========================================================================
+6. NAME, BIO, EMAIL, LINKS, STATS YA PORTRAIT PHOTO KAISE BADLEIN
+========================================================================
+
+- Text / Bio / Email / GitHub / LinkedIn / Stats / Expertise / Process:
+  File kholein: src/data/content/profile.ts
+  Aur edit karein:
+    - PERSONAL_INFO   (name, hero heading, intro quote, bio, email, links)
+    - STATISTICS      (hero ke neeche 4 stats boxes)
+    - EXPERTISE       ("My Expertise" cards)
+    - PROCESS_STEPS   ("My Process" steps)
+
+- Profile / Hero Portrait Image:
+  Apni nayi cutout PNG photo is path par replace karein:
+    public/urooj_cutout_clean.png
+
+
+========================================================================
+7. CHANGES KE BAAD CHECK KARNA
+========================================================================
+
+- Local edit karne ke baad syntax error se bachne ke liye har `{ ... },`
+  ke baad comma (`,`) aur quotes (`'...'`) check zaroor karein.
+- Build check command (terminal mein):
+    npm run build
+
+========================================================================
+Ye file hamesha project root mein available hai: HOW_TO_UPDATE.txt
+(Markdown version: HOW_TO_UPDATE.md)
+========================================================================

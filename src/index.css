@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bebas Neue', -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-lavender-primary: #7C3AED;
+  --color-lavender-accent: #8B5CF6;
+  --color-lavender-soft: #A78BFA;
+  --color-lavender-bg: #F8F6FD;
+  --color-lavender-card: #F1ECFC;
+  --color-lavender-border: #EDE9FE;
+  --color-lavender-text: #1E1B2E;
+  --color-lavender-muted: #6B6684;
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scroll-behavior: smooth;
+  background-color: #F8F6FD;
+  color: #1E1B2E;
+}
+
+::selection {
+  background-color: #DDD1F8;
+  color: #5B21B6;
+}
+
+/* Custom subtle lavender scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6FD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4B5FD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
